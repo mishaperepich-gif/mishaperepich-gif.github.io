@@ -1,0 +1,444 @@
+/* ==========================================================================
+   ПРЕМІАЛЬНИЙ СУЧАСНИЙ СПА-СТИЛЬ З ІНТЕРАКТИВНИМИ АНІМАЦІЯМИ
+   ========================================================================== */
+
+/* Перемінні кольорів та шрифтів */
+:root {
+    --primary-color: #2E3A36;    /* Глибокий графітово-зелений (преміальність та спокій) */
+    --accent-color: #D39E82;     /* Теплий теракотово-кремовий (акцент, золото/спа) */
+    --accent-hover: #C58D70;     /* Темніший відтінок акценту для ховерів */
+    --text-dark: #222222;        /* Майже чорний для читабельного тексту */
+    --text-muted: #666666;       /* М'який сірий для другорядного тексту */
+    --bg-light: #FAF8F5;         /* Ніжний молочно-кремовий фон сайту */
+    --card-bg: #FFFFFF;          /* Чистий білий колір для карток */
+    --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Базові скидання та оптимізація */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth; /* Плавна прокрутка до секцій */
+}
+
+body {
+    font-family: var(--font-main);
+    line-height: 1.7;
+    color: var(--text-dark);
+    background-color: var(--bg-light);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden; /* Захист від випадкового горизонтального скролу */
+}
+
+/* ==========================================================================
+   ШАПКА САЙТУ ТА НАВІГАЦІЯ (Modern Flexbox)
+   ========================================================================== */
+header {
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px); /* Ефект розмиття скла на фоні */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--primary-color);
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 500;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+    position: relative;
+    padding: 5px 0;
+    transition: color 0.3s ease;
+}
+
+/* Елегантна інтерактивна лінія під посиланнями в меню */
+nav a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--accent-color);
+    transition: width 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+nav a:hover {
+    color: var(--accent-color);
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+/* ==========================================================================
+   ГОЛОВНИЙ БАНЕР (Hero Секція з вхідною анімацією)
+   ========================================================================== */
+.hero {
+    background: linear-gradient(rgba(46, 58, 54, 0.7), rgba(46, 58, 54, 0.5)), 
+                url('masaz.jpg') center/cover no-repeat;
+    color: #ffffff;
+    text-align: center;
+    padding: 240px 20px 180px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-content {
+    max-width: 800px;
+}
+
+.hero h1 {
+    font-size: 54px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0; /* Для плавного входу */
+    animation: fadeInUp 1s cubic-bezier(0.165, 0.84, 0.44, 1) 0.2s forwards;
+}
+
+.hero p {
+    font-size: 20px;
+    font-weight: 300;
+    margin-bottom: 40px;
+    letter-spacing: 0.5px;
+    opacity: 0; /* Для плавного входу */
+    animation: fadeInUp 1s cubic-bezier(0.165, 0.84, 0.44, 1) 0.4s forwards;
+}
+
+/* Головна кнопка з ефектом м'якого пульсу хвилі */
+.btn {
+    display: inline-block;
+    background-color: var(--accent-color);
+    color: #ffffff;
+    padding: 16px 40px;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 50px; /* Сучасна округла форма */
+    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    position: relative;
+    z-index: 1;
+    opacity: 0; /* Для плавного входу */
+    box-shadow: 0 4px 15px rgba(211, 158, 130, 0.3);
+    transition: all 0.3s ease;
+    animation: fadeInUp 1s cubic-bezier(0.165, 0.84, 0.44, 1) 0.6s forwards;
+}
+
+/* Пульсуюча хвиля навколо кнопки */
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--accent-color);
+    border-radius: 50px;
+    z-index: -1;
+    opacity: 0.6;
+    animation: buttonPulse 2.5s infinite ease-out;
+}
+
+.btn:hover {
+    background-color: var(--accent-hover);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(211, 158, 130, 0.5);
+}
+
+.btn:hover::before {
+    animation: none; /* Вимикаємо хвилю при наведенні */
+    opacity: 0;
+}
+
+/* ==========================================================================
+   ЗАГАЛЬНІ СЕКЦІЇ ТА СТИЛІ ТЕКСТУ
+   ========================================================================== */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 90px 20px;
+}
+
+h2 {
+    text-align: center;
+    color: var(--primary-color);
+    font-size: 36px;
+    font-weight: 600;
+    margin-bottom: 50px;
+    letter-spacing: 1px;
+}
+
+/* Елегантна лінія під h2 заголовками */
+h2::after {
+    content: '';
+    display: block;
+    width: 50px;
+    height: 3px;
+    background-color: var(--accent-color);
+    margin: 15px auto 0 auto;
+    border-radius: 2px;
+}
+
+.about-text {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+    font-size: 18px;
+    color: #4a4a4a;
+    line-height: 1.8;
+}
+
+.divider {
+    border-top: 1px solid rgba(46, 58, 54, 0.08);
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ==========================================================================
+   СЕКЦІЯ ПОСЛУГ (CSS Grid з мікроанімацією карток)
+   ========================================================================== */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.service-card {
+    background: var(--card-bg);
+    padding: 45px 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+    text-align: center;
+    border: 1px solid rgba(0, 0, 0, 0.03);
+    position: relative;
+    overflow: hidden;
+    /* Плавний таймінг для фізики підстрибування */
+    transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), 
+                box-shadow 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), 
+                border-color 0.4s ease;
+}
+
+/* Верхня тонка лінія, яка розширюється при наведенні */
+.service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background-color: var(--accent-color);
+    transform: scaleX(0);
+    transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+/* Інтерактивний ефект підстрибування та об'єму для карток */
+.service-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    border-color: rgba(213, 158, 130, 0.4);
+    box-shadow: 0 20px 40px rgba(46, 58, 54, 0.1);
+}
+
+.service-card:hover::before {
+    transform: scaleX(1);
+}
+
+.service-card h3 {
+    margin-bottom: 20px;
+    color: var(--primary-color);
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.service-card p {
+    color: var(--text-muted);
+    font-size: 15px;
+}
+
+/* ==========================================================================
+   СЕКЦІЯ КОНТАКТІВ ТА ЛОКАЛІЗАЦІЇ (Двоколонковий Flexbox)
+   ========================================================================== */
+.contact-info {
+    display: flex;
+    background: var(--card-bg);
+    padding: 0;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.03);
+    border: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+.info-block {
+    flex: 1;
+    padding: 60px;
+}
+
+.info-block h3 {
+    color: var(--primary-color);
+    font-size: 24px;
+    margin-bottom: 25px;
+    font-weight: 600;
+}
+
+.info-block p {
+    margin-bottom: 16px;
+    font-size: 16px;
+    color: #4a4a4a;
+}
+
+.phone-number {
+    color: var(--accent-color);
+    font-weight: 700;
+    font-size: 20px;
+    transition: color 0.3s ease;
+}
+
+.phone-number:hover {
+    color: var(--accent-hover);
+}
+
+.slogan {
+    margin-top: 30px;
+    color: var(--text-muted);
+    border-left: 3px solid var(--accent-color);
+    padding-left: 15px;
+}
+
+.map-container {
+    flex: 1;
+    min-height: 400px;
+}
+
+iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* ==========================================================================
+   ПІДВАЛ (Footer)
+   ========================================================================== */
+footer {
+    background-color: var(--primary-color);
+    color: rgba(255, 255, 255, 0.7);
+    text-align: center;
+    padding: 35px 20px;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+}
+
+/* ==========================================================================
+   КОД ОПИСУ КЛЮЧОВИХ АНІМАЦІЙ (@keyframes)
+   ========================================================================== */
+
+/* Анімація плавного підняття елементів вгору на старті */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Анімація розширення пульсуючої хвилі для кнопки */
+@keyframes buttonPulse {
+    0% {
+        transform: scale(1);
+        opacity: 0.6;
+    }
+    50% {
+        transform: scale(1.12, 1.25);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 0;
+    }
+}
+
+/* ==========================================================================
+   АДАПТИВНІСТЬ ДЛЯ МОБІЛЬНИХ ПРИСТРОЇВ (Responsive Design)
+   ========================================================================== */
+@media (max-width: 992px) {
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr); /* Дві колонки для планшетів */
+    }
+    .contact-info {
+        flex-direction: column; /* Колонка замість рядка */
+    }
+    .map-container {
+        min-height: 350px;
+    }
+}
+
+@media (max-width: 768px) {
+    .header-container {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+    }
+    
+    nav {
+        gap: 20px;
+    }
+    
+    .hero {
+        padding: 180px 20px 100px 20px;
+    }
+    
+    .hero h1 {
+        font-size: 34px;
+    }
+    
+    .hero p {
+        font-size: 18px;
+    }
+    
+    .services-grid {
+        grid-template-columns: 1fr; /* Одна колонка для мобільних телефонів */
+    }
+    
+    h2 {
+        font-size: 28px;
+    }
+    
+    .info-block {
+        padding: 40px 20px;
+    }
+}
